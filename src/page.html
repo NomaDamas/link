@@ -177,6 +177,19 @@ a{color:inherit}
   color:var(--dim);font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
 @media (hover:hover){.feature-action:hover{filter:brightness(.94)}.feature-demo:hover{color:var(--text)}}
 
+/* 행사 카드. AutoRAG 카드보다 위에 두고 강조색 테두리로 가른다. 버튼은 AutoRAG의 노란 버튼과 겹치지 않게 어두운 색이다 */
+.event{margin-bottom:14px;padding:16px 18px 18px;border:1.5px solid var(--glow);border-radius:14px;
+  background:var(--surface);box-shadow:var(--shadow)}
+.event-when{margin:0;font-family:var(--f-mono);font-size:.76rem;font-weight:700;letter-spacing:.02em;color:var(--sand)}
+.event h2{margin:6px 0 4px;font-size:1.12rem;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.event-where{margin:0 0 14px;color:var(--dim);font-size:.86rem;line-height:1.5}
+.event-action{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:48px;padding:10px 14px;border-radius:10px;background:var(--text);color:var(--surface);
+  text-decoration:none;font-size:.9rem;font-weight:700;line-height:1.35}
+.event-action svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.event-action:hover{opacity:.88}}
+
 /* 두 칸 bento. GitHub, 블로그와 홀수로 남는 마지막 칸은 한 줄을 다 쓴다 */
 .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .links .wide{grid-column:1 / -1}
@@ -294,14 +307,14 @@ a{color:inherit}
     <p class="sub rise" style="--i:3">{{sub}}</p>
   </header>
 
-  <main>
+  <main>{{conferenceCard}}
     <section class="feature" aria-labelledby="feature-title">
       <div class="feature-head"><h2 id="feature-title">AutoRAG</h2>{{autoragStars}}</div>
       <p lang="en">{{autoragTagline}}</p>
       <a class="feature-action" id="gh-autorag" href="{{autoragHref}}">
         <span>{{autoragGitHubLabel}}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
       </a>
-      <a class="feature-demo" id="dazzi" href="https://dazziapp.com/">{{dazziLabel}}</a>{{conferenceLink}}
+      <a class="feature-demo" id="dazzi" href="https://dazziapp.com/">{{dazziLabel}}</a>
     </section>
     <h2 class="vh">{{channels}}</h2>
     <ul class="links" role="list">

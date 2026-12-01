@@ -81,21 +81,24 @@ test("상대 링크가 모두 실제 파일을 가리킨다", () => {
 	}
 });
 
-test("모든 언어에서 AutoRAG 저장소 링크 하나를 Dazzi, 행사 링크와 채널보다 먼저 보여 준다", () => {
+test("행사 카드가 있으면 맨 위에, 그다음 AutoRAG 저장소 링크 하나를 Dazzi와 채널보다 먼저 보여 준다", () => {
 	for (const l of langs) {
 		const html = read(`${l}/index.html`);
 		const main = html.match(/<main>([\s\S]*?)<\/main>/)?.[1] ?? "";
 		const links = [...main.matchAll(/<a\b[^>]*\bid="([^"]+)"[^>]*\bhref="([^"]+)"/g)];
 		const conference = cfg.pages[l].conference;
 		const head = [
+			...(conference ? [["autorag-conference", conference.href]] : []),
 			["gh-autorag", "https://github.com/Marker-Inc-Korea/AutoRAG"],
 			["dazzi", "https://dazziapp.com/"],
-			...(conference ? [["autorag-conference", conference.href]] : []),
 			["github", "https://github.com/NomaDamas"],
 		];
 		assert.deepEqual(links.slice(0, head.length).map(([, id, href]) => [id, href]), head, l);
 		assert.equal(main.includes('id="autorag-conference"'), Boolean(conference), l);
-		if (conference) assert.ok(main.includes(`>${conference.label}</a>`), l);
+		if (conference) {
+			for (const key of ["when", "title", "where", "cta"]) assert.ok(main.includes(`>${conference[key]}</`), `${l} ${key}`);
+			assert.ok(main.indexOf('class="event"') < main.indexOf('class="feature"'), l);
+		}
 		assert.equal([...html.matchAll(/\bid="gh-autorag"/g)].length, 1, l);
 		assert.ok(main.includes('<p lang="en">Stop organizing. Ask your files.</p>'), l);
 		assert.ok(main.includes(`<span>${cfg.pages[l].autoragGitHubLabel}</span>`), l);
