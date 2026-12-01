@@ -41,7 +41,13 @@
       "channels": "채널",
       "autoragGitHubLabel": "GitHub에서 보기",
       "dazziLabel": "Dazzi에서 AutoRAG 써 보기",
-      "conference": { "label": "12/14 AutoRAG 컨퍼런스 신청하기", "href": "https://luma.com/1j9tw0oj" },
+      "conference": {
+        "when": "EVENT · 12.14 (월) 13:00",
+        "title": "AutoRAG Agent 오픈소스 컨퍼런스 2026",
+        "where": "서울 강남 섬유센터빌딩 3층",
+        "cta": "참가 신청하기",
+        "href": "https://luma.com/1j9tw0oj"
+      },
       "featured": ["k-skill", "CozyClay"],
       "starsLabel": "GitHub 별",
       "langNavLabel": "언어 선택",

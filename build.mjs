@@ -83,9 +83,17 @@ for (const l of langs) {
 			autoragHref: `https://github.com/${autorag.repo}`,
 			autoragStars: starBadge(autorag, l),
 			repoList: repoList(l),
-			// 행사 링크는 conference가 있는 언어 페이지에만 붙는다. 한국어 행사라 지금은 ko만 있다
-			conferenceLink: p.conference
-				? `\n      <a class="feature-demo" id="autorag-conference" href="${p.conference.href}">${p.conference.label}</a>`
+			// 행사 카드는 conference가 있는 언어 페이지에만 AutoRAG 카드 위에 붙는다. 한국어 행사라 지금은 ko만 있다
+			conferenceCard: p.conference
+				? `
+    <section class="event" aria-labelledby="event-title">
+      <p class="event-when">${p.conference.when}</p>
+      <h2 id="event-title">${p.conference.title}</h2>
+      <p class="event-where">${p.conference.where}</p>
+      <a class="event-action" id="autorag-conference" href="${p.conference.href}">
+        <span>${p.conference.cta}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
+      </a>
+    </section>`
 				: "",
 		},
 		`${l}/index.html`,
