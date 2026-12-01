@@ -172,7 +172,8 @@ a{color:inherit}
   text-decoration:none;font-size:.9rem;font-weight:700;line-height:1.35}
 .feature-action svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round}
-.feature-demo{display:inline-flex;align-items:center;min-height:44px;
+/* 보조 링크는 한 줄에 하나씩 쌓는다. 누르는 영역은 글자 폭만큼이다 */
+.feature-demo{display:flex;width:fit-content;align-items:center;min-height:44px;
   color:var(--dim);font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
 @media (hover:hover){.feature-action:hover{filter:brightness(.94)}.feature-demo:hover{color:var(--text)}}
 
@@ -300,7 +301,7 @@ a{color:inherit}
       <a class="feature-action" id="gh-autorag" href="{{autoragHref}}">
         <span>{{autoragGitHubLabel}}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg>
       </a>
-      <a class="feature-demo" id="dazzi" href="https://dazziapp.com/">{{dazziLabel}}</a>
+      <a class="feature-demo" id="dazzi" href="https://dazziapp.com/">{{dazziLabel}}</a>{{conferenceLink}}
     </section>
     <h2 class="vh">{{channels}}</h2>
     <ul class="links" role="list">

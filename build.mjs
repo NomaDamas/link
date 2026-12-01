@@ -83,6 +83,10 @@ for (const l of langs) {
 			autoragHref: `https://github.com/${autorag.repo}`,
 			autoragStars: starBadge(autorag, l),
 			repoList: repoList(l),
+			// 행사 링크는 conference가 있는 언어 페이지에만 붙는다. 한국어 행사라 지금은 ko만 있다
+			conferenceLink: p.conference
+				? `\n      <a class="feature-demo" id="autorag-conference" href="${p.conference.href}">${p.conference.label}</a>`
+				: "",
 		},
 		`${l}/index.html`,
 	);
