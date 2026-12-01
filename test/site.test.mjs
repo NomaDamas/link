@@ -106,6 +106,21 @@ test("행사 카드가 있으면 맨 위에, 그다음 AutoRAG 저장소 링크 
 	}
 });
 
+test("언어 페이지마다 채널 목록 밖에 이름이 있는 Discord 초대 링크를 하나만 둔다", () => {
+	for (const l of langs) {
+		const html = read(`${l}/index.html`);
+		const invites = [...html.matchAll(/<a\b[^>]*\bhref="https:\/\/discord\.gg\/[^"\s]+"[^>]*>[\s\S]*?<\/a>/g)];
+		assert.equal(invites.length, 1, l);
+		const [link] = invites[0];
+		assert.ok(link.includes('id="autorag-discord"') && link.includes('href="https://discord.gg/P4DYXfmSAs"'), l);
+		assert.ok(link.includes(`aria-label="${cfg.pages[l].discordLabel}"`) && cfg.pages[l].discordLabel, l);
+		assert.doesNotMatch(html.match(/<main>([\s\S]*?)<\/main>/)[1], /id="autorag-discord"/, l);
+		const image = link.match(/<img\b[^>]*src="([^"]+)"[^>]*alt=""/);
+		assert.ok(image && existsSync(join(ROOT, l, image[1])), `${l}: 로컬 로고`);
+	}
+	for (const rel of [...privacyPages, ...redirectPages]) assert.doesNotMatch(read(rel), /id="autorag-discord"/, rel);
+});
+
 test("채널 주소는 폴더 이름을 utm_source로 붙인다", () => {
 	for (const c of channels) assert.ok(read(`${c}/index.html`).includes(`"utm_source":"${c}"`), c);
 });

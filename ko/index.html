@@ -289,6 +289,24 @@ a{color:inherit}
 .gh>.lk:active{transform:none}
 .repo:active{background:var(--void)}
 
+/* ---------- AutoRAG community ---------- */
+:root{--community-size:52px;--community-gap:16px;
+  --community-bottom:calc(var(--community-gap) + env(safe-area-inset-bottom,0px))}
+.community-fab{position:fixed;z-index:3;right:calc(var(--community-gap) + env(safe-area-inset-right,0px));
+  bottom:var(--community-bottom);width:var(--community-size);height:var(--community-size);
+  display:grid;place-items:center;border-radius:50%;box-shadow:var(--shadow)}
+.community-fab img{display:block;width:100%;height:100%;pointer-events:none}
+.community-fab:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:50%}
+@media (hover:hover){.community-fab:hover{filter:brightness(.94)}}
+@media (forced-colors:active){.community-fab{outline:1px solid LinkText}}
+@media (min-width:42rem){:root{--community-gap:24px;--community-size:56px}}
+/* 좁은 화면에서 마지막 링크와 키보드 포커스가 고정 버튼 뒤에 남지 않게 한다. */
+@media (max-width:42rem){
+  html{scroll-padding-bottom:calc(var(--community-size) + var(--community-bottom) + 16px)}
+  .wrap{padding-bottom:calc(var(--community-size) + var(--community-bottom) + 16px)}
+}
+@media print{.community-fab{display:none}}
+
 /* ---------- footer ---------- */
 .foot{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line);
   font-family:var(--f-mono);font-size:.72rem;color:var(--dim)}
@@ -410,6 +428,10 @@ a{color:inherit}
     <span class="by"><span>Backed by Markr Inc.</span><a href="privacy/">방문 분석 안내</a></span>
   </footer>
 </div>
+
+<a class="community-fab" id="autorag-discord" href="https://discord.gg/P4DYXfmSAs" aria-label="AutoRAG 디스코드 참여하기" title="AutoRAG 디스코드 참여하기">
+  <img src="../assets/discord-community.svg" width="52" height="52" alt="">
+</a>
 
 <script>
 document.querySelector(".tt").addEventListener("click", function () {
