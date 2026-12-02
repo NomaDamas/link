@@ -39,7 +39,8 @@ https://link.nomadamas.org
 ### AutoRAG와 GitHub 칸
 
 - 채널 목록 위에는 AutoRAG 카드를 둡니다. 제목 바로 아래 모든 언어에서 같은 영어 원라이너를 보여 줍니다. 첫 링크(`id="gh-autorag"`)는 `Marker-Inc-Korea/AutoRAG` 저장소를 엽니다. 보조 링크(`id="dazzi"`)는 AutoRAG를 써 볼 수 있는 Dazzi 사이트를 엽니다.
-- AutoRAG 커뮤니티 초대는 카드나 채널 목록에 넣지 않고 화면 오른쪽 아래의 파란 Discord 로고 버튼(`id="autorag-discord"`) 하나로 연결합니다. 주소는 `src/page.html`, 네 언어의 접근성 이름은 `discordLabel`, 로고는 `assets/discord-community.svg`에 있습니다. 새 위젯이나 스크립트는 부르지 않습니다.
+- AutoRAG 커뮤니티 초대는 카드나 채널 목록에 넣지 않고 화면 오른쪽 아래의 파란 유리 Discord 로고 버튼(`id="autorag-discord"`) 하나로 연결합니다. 주소와 로고는 `src/page.html`, 네 언어의 접근성 이름은 `discordLabel`에 있습니다. 새 위젯이나 스크립트는 부르지 않습니다.
+- 버튼은 Discord 파란색(`#5865F2`)을 74%로 깔고, 뒤 내용을 흐리고 조금 어둡게(`brightness(.82)`) 비춥니다. 두 값은 흰 배경 위에서도 흰 로고의 대비가 3:1 이상으로 남게 맞춘 것이라, 한쪽을 바꾸면 대비를 다시 잽니다. 흐림 효과를 못 쓰는 브라우저와 투명도를 줄여 달라는 설정에서는 단색으로 채웁니다.
 - AutoRAG 카드 위에는 행사 카드를 둘 수 있습니다. 언어 페이지의 `conference`(`when`, `title`, `where`, `cta`, `href`)가 있을 때만 붙고, 신청 버튼의 `id`는 `autorag-conference`입니다. 지금은 한국어 페이지에만 2026-12-14 AutoRAG Agent 오픈소스 컨퍼런스 Luma 신청 페이지를 둡니다. 한국어 행사라 다른 언어에는 넣지 않았습니다. 행사가 끝나면 `conference`를 지우고 다시 빌드합니다.
 - 저장소로 바로 보내면 조직 페이지를 거치지 않습니다. GitHub 쪽에서 유입 사이트를 볼 수 있는 저장소라면 조직 페이지를 거쳐 `github.com`으로 덮이지 않고 `link.nomadamas.org`에서 온 방문을 구분할 수 있습니다.
 - `src/strings.json`의 `repos`에 보이는 이름, 저장소 경로(`repo`, 조직이 달라도 됩니다), 별 수, 언어별 한 줄 소개를 둡니다. `repos.AutoRAG.tagline`은 공통 원라이너이며, 언어 페이지의 `autoragGitHubLabel`, `dazziLabel`은 AutoRAG 카드의 링크 문구입니다.
