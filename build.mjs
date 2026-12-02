@@ -62,28 +62,11 @@ const repoList = (l) =>
 		})
 		.join("\n          ");
 
-// 언어 페이지에는 그 언어로 운영하는 계정만 남긴다. page.html의 <li data-accounts="ko">는 한국어로,
-// <li data-accounts="en">은 영어로 운영하는 계정이고, 표시가 없는 칸은 모든 언어에 나온다.
-// 남은 타일 수가 홀수면 마지막 타일을 한 줄로 넓히고, 나타나는 순서(--i)를 위에서부터 다시 매긴다
-const ACCOUNT_LI = /^[ \t]*<li\b[^>]*\sdata-accounts="([a-z]+)"[^>]*>[\s\S]*?<\/li>\n/gm;
-const accountSets = new Set([...page.matchAll(ACCOUNT_LI)].map((m) => m[1]));
-function pageFor(accounts, name) {
-	if (!accountSets.has(accounts)) throw new Error(`${name}: accounts "${accounts}"에 해당하는 칸이 src/page.html에 없습니다`);
-	let html = page.replace(ACCOUNT_LI, (li, set) => (set === accounts ? li.replace(/\sdata-accounts="[a-z]+"/, "") : ""));
-	const tiles = [...html.matchAll(/<li>(?=<a class="lk tile )/g)];
-	if (tiles.length % 2) {
-		const at = tiles.at(-1).index;
-		html = `${html.slice(0, at)}<li class="wide">${html.slice(at + "<li>".length)}`;
-	}
-	let order = 0;
-	return html.replace(/style="--i:\d+"/g, () => `style="--i:${order++}"`);
-}
-
 const outputs = {};
 for (const l of langs) {
 	const p = cfg.pages[l];
 	outputs[`${l}/index.html`] = fill(
-		pageFor(p.accounts, `${l}/index.html`),
+		page,
 		{
 			...p,
 			dir: l,
