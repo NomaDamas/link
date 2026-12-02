@@ -248,24 +248,27 @@ a{color:inherit}
 .repo:active{background:var(--void)}
 
 /* ---------- AutoRAG community ---------- */
-/* 무채색 불투명 유리 버튼. 뒤 내용이 흐리게 비친다. 밝은 테마는 흰 유리에 Discord 파란 로고, 어두운 테마는
-   어두운 유리에 흰 로고이고, 색은 tokens.css의 --glass 값들이 정한다. 유리 투명도(.82)는 어떤 배경 위에서도
-   로고의 대비가 3:1 이상으로 남게 맞춘 값이라, 바꾸면 대비를 다시 잰다 */
+/* 뒤 내용이 비쳐 보이는 반투명 유리 버튼. 밝은 테마는 옅은 유리에 Discord 파란 로고, 어두운 테마는 어두운 유리에
+   흰 로고이고, 색은 tokens.css의 --glass 값들이 정한다. 반투명이라 뒤 배경에 따라 로고 대비가 달라지므로,
+   --glass-filter가 뒤 배경을 밝은 테마에서는 조금 밝게, 어두운 테마에서는 조금 어둡게 하고, 로고 둘레의
+   --glass-halo(밝은 테마는 흰 테두리, 어두운 테마는 어두운 그림자)가 윤곽을 남긴다 */
 :root{--community-size:52px;--community-gap:16px;
   --community-bottom:calc(var(--community-gap) + env(safe-area-inset-bottom,0px))}
 .community-fab{position:fixed;z-index:3;right:calc(var(--community-gap) + env(safe-area-inset-right,0px));
   bottom:var(--community-bottom);width:var(--community-size);height:var(--community-size);
   display:grid;place-items:center;border:1px solid var(--glass-line);border-radius:50%;
   background:var(--glass);color:var(--glass-mark);box-shadow:var(--glass-shadow);
-  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+  -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
   transition:border-color .16s}
-.community-fab svg{display:block;width:54%;height:auto;fill:currentColor;pointer-events:none}
+/* 왼쪽 위에 비치는 빛. 뒤에 아무것도 없는 빈 배경에서도 유리로 보이게 한다 */
+.community-fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--glass-shine);pointer-events:none}
+.community-fab svg{position:relative;display:block;width:54%;height:auto;fill:currentColor;filter:var(--glass-halo);pointer-events:none}
 /* 흐림 효과를 못 쓰는 브라우저와 투명도를 줄여 달라는 설정에서는 불투명한 면으로 채운다 */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.community-fab{background:var(--surface)}}
 @media (prefers-reduced-transparency:reduce){.community-fab{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .community-fab:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:50%}
 @media (hover:hover){.community-fab:hover{border-color:var(--glass-mark)}}
-@media (forced-colors:active){.community-fab{outline:1px solid LinkText}}
+@media (forced-colors:active){.community-fab{outline:1px solid LinkText}.community-fab::before{display:none}}
 @media (min-width:42rem){:root{--community-gap:24px;--community-size:56px}}
 /* 좁은 화면에서 마지막 링크와 키보드 포커스가 고정 버튼 뒤에 남지 않게 한다. */
 @media (max-width:42rem){

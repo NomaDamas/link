@@ -30,8 +30,12 @@ body{margin:0}
   --sand:#A96A0E; --glow:#E9B44C;
   --sky:0; --dune:.05; --wash:.025; --grain:.16;
   --shadow:0 1px 2px rgba(16,18,26,.05), 0 10px 30px -16px rgba(16,18,26,.20);
-  --glass:rgba(255,255,255,.82); --glass-line:rgba(11,13,19,.14); --glass-mark:#5865F2;
-  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -12px rgba(16,18,26,.42), 0 2px 6px rgba(16,18,26,.12);
+  --glass:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 62%),rgba(110,120,140,.14);
+  --glass-line:rgba(255,255,255,.8); --glass-mark:#5865F2;
+  --glass-shadow:0 0 0 1px rgba(11,13,19,.09), 0 8px 22px -8px rgba(16,18,26,.30), 0 1px 3px rgba(16,18,26,.10), inset 0 -7px 10px -7px rgba(16,18,26,.16);
+  --glass-shine:radial-gradient(110% 80% at 26% 4%,rgba(255,255,255,.75),rgba(255,255,255,0) 38%);
+  --glass-halo:drop-shadow(0 0 .6px rgba(255,255,255,.95)) drop-shadow(0 0 1.2px rgba(255,255,255,.6));
+  --glass-filter:blur(4px) saturate(1.8) brightness(1.25);
   --f-display:"Syne","Pretendard Variable",Pretendard,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --f-text:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Pretendard Variable",Pretendard,system-ui,sans-serif;
@@ -46,8 +50,12 @@ body{margin:0}
   --sand:#E9B44C; --glow:#E9B44C;
   --sky:1; --dune:.16; --wash:.05; --grain:.30;
   --shadow:0 1px 2px rgba(0,0,0,.5), 0 24px 50px -28px rgba(0,0,0,.9);
-  --glass:rgba(16,19,26,.82); --glass-line:rgba(235,238,246,.14); --glass-mark:#FFFFFF;
-  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -12px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.4);
+  --glass:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 62%),rgba(16,19,26,.40);
+  --glass-line:rgba(255,255,255,.26); --glass-mark:#FFFFFF;
+  --glass-shadow:0 10px 26px -8px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.35), inset 0 -7px 10px -7px rgba(0,0,0,.45);
+  --glass-shine:radial-gradient(110% 80% at 26% 4%,rgba(255,255,255,.18),rgba(255,255,255,0) 38%);
+  --glass-halo:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));
+  --glass-filter:blur(4px) saturate(1.6) brightness(.8);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -57,8 +65,12 @@ body{margin:0}
   --sand:#E9B44C; --glow:#E9B44C;
   --sky:1; --dune:.16; --wash:.05; --grain:.30;
   --shadow:0 1px 2px rgba(0,0,0,.5), 0 24px 50px -28px rgba(0,0,0,.9);
-  --glass:rgba(16,19,26,.82); --glass-line:rgba(235,238,246,.14); --glass-mark:#FFFFFF;
-  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -12px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.4);
+  --glass:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 62%),rgba(16,19,26,.40);
+  --glass-line:rgba(255,255,255,.26); --glass-mark:#FFFFFF;
+  --glass-shadow:0 10px 26px -8px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.35), inset 0 -7px 10px -7px rgba(0,0,0,.45);
+  --glass-shine:radial-gradient(110% 80% at 26% 4%,rgba(255,255,255,.18),rgba(255,255,255,0) 38%);
+  --glass-halo:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));
+  --glass-filter:blur(4px) saturate(1.6) brightness(.8);
 }
 
 /* 링크 페이지와 같은 색과 글꼴을 쓰는 한 단짜리 문서다 */
