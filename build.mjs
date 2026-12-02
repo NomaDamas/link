@@ -83,7 +83,7 @@ for (const l of langs) {
 			autoragHref: `https://github.com/${autorag.repo}`,
 			autoragStars: starBadge(autorag, l),
 			repoList: repoList(l),
-			// 행사 카드는 conference가 있는 언어 페이지에만 AutoRAG 카드 위에 붙는다. 한국어 행사라 지금은 ko만 있다
+			// 행사 카드는 conference가 있는 언어 페이지에만 AutoRAG 카드 위에 붙는다
 			conferenceCard: p.conference
 				? `
     <section class="event" aria-labelledby="event-title">
