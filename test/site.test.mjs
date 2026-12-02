@@ -122,6 +122,29 @@ test("언어 페이지마다 채널 목록 밖에 이름이 있는 Discord 초�
 	for (const rel of [...privacyPages, ...redirectPages]) assert.doesNotMatch(read(rel), /id="autorag-discord"/, rel);
 });
 
+test("Instagram과 YouTube는 한 칸에 한국어 계정과 영어 계정 링크를 함께 둔다", () => {
+	const pairs = [
+		["Instagram", "instagram-korea", "instagram"],
+		["YouTube", "youtube", "youtube-global"],
+	];
+	for (const l of langs) {
+		const html = read(`${l}/index.html`);
+		const cards = [...html.matchAll(/<li><div class="duo rise"[^>]*>([\s\S]*?)<\/div><\/li>/g)].map((m) => m[1]);
+		assert.equal(cards.length, pairs.length, `${l}: 묶은 칸 수`);
+		pairs.forEach(([name, koId, enId], i) => {
+			assert.ok(cards[i].includes(`<b>${name}</b>`), `${l}: ${name} 칸 이름`);
+			const links = [...cards[i].matchAll(/<a id="([^"]+)" href="([^"]+)" rel="me" lang="(\w+)" aria-label="([^"]+)">([^<]+)</g)];
+			assert.deepEqual(links.map((m) => m[1]), [koId, enId], `${l}: ${name} 링크 순서`);
+			const [ko, en] = links;
+			assert.ok(ko[2].includes("nomadamas_korea") && en[2].includes("nomadamas_global"), `${l}: ${name} 계정`);
+			// 보이는 글자가 접근성 이름에 들어 있어야 하고, 화면에 없는 계정 이름은 접근성 이름이 알려 준다
+			assert.deepEqual([ko[5], en[5]], ["한국어", "English"], `${l}: ${name} 링크 글자`);
+			assert.deepEqual([ko[4], en[4]], [`${name} 한국어 @nomadamas_korea`, `${name} English @nomadamas_global`], `${l}: ${name} 접근성 이름`);
+			for (const id of [koId, enId]) assert.equal(html.split(`id="${id}"`).length, 2, `${l}: ${id}는 한 번만`);
+		});
+	}
+});
+
 test("채널 주소는 폴더 이름을 utm_source로 붙인다", () => {
 	for (const c of channels) assert.ok(read(`${c}/index.html`).includes(`"utm_source":"${c}"`), c);
 });
