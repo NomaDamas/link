@@ -115,8 +115,9 @@ test("언어 페이지마다 채널 목록 밖에 이름이 있는 Discord 초�
 		assert.ok(link.includes('id="autorag-discord"') && link.includes('href="https://discord.gg/P4DYXfmSAs"'), l);
 		assert.ok(link.includes(`aria-label="${cfg.pages[l].discordLabel}"`) && cfg.pages[l].discordLabel, l);
 		assert.doesNotMatch(html.match(/<main>([\s\S]*?)<\/main>/)[1], /id="autorag-discord"/, l);
-		const image = link.match(/<img\b[^>]*src="([^"]+)"[^>]*alt=""/);
-		assert.ok(image && existsSync(join(ROOT, l, image[1])), `${l}: 로컬 로고`);
+		// 로고는 장식이라 보조기술에는 숨기고, 이름은 링크의 aria-label이 진다. 유리 배경은 CSS가 그리므로 이미지 파일을 부르지 않는다
+		assert.match(link, /<svg viewBox="0 0 65 48" aria-hidden="true"><path d="M[^"]+"\/><\/svg>/, `${l}: 로고`);
+		assert.doesNotMatch(link, /<img\b/, `${l}: 이미지 파일`);
 	}
 	for (const rel of [...privacyPages, ...redirectPages]) assert.doesNotMatch(read(rel), /id="autorag-discord"/, rel);
 });
