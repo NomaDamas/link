@@ -122,6 +122,34 @@ test("언어 페이지마다 채널 목록 밖에 이름이 있는 Discord 초�
 	for (const rel of [...privacyPages, ...redirectPages]) assert.doesNotMatch(read(rel), /id="autorag-discord"/, rel);
 });
 
+test("언어 페이지는 그 언어로 운영하는 계정만 보여 주고, 모든 채널은 어느 한 언어에는 나온다", () => {
+	const shown = new Set();
+	for (const l of langs) {
+		const html = read(`${l}/index.html`);
+		const main = html.match(/<main>([\s\S]*?)<\/main>/)[1];
+		const list = main.slice(main.indexOf('<ul class="links"'));
+		assert.doesNotMatch(html, /data-accounts=/, `${l}: 빌드 표시가 남음`);
+		const korean = cfg.pages[l].accounts === "ko";
+		const hrefs = [...list.matchAll(/<a\b[^>]*\bid="([^"]+)"[^>]*\bhref="([^"]+)"/g)].map(([, id, href]) => {
+			shown.add(id);
+			return href;
+		});
+		for (const site of ["instagram.com", "youtube.com"]) {
+			const accounts = hrefs.filter((h) => h.includes(site));
+			assert.equal(accounts.length, 1, `${l}: ${site} 계정은 하나만`);
+			assert.ok(accounts[0].includes(korean ? "nomadamas_korea" : "nomadamas_global"), `${l}: ${accounts[0]}`);
+		}
+		// 타일은 두 칸 격자라, 홀수일 때만 마지막 타일 하나가 한 줄을 쓴다
+		const tiles = [...list.matchAll(/<li( class="wide")?><a class="lk tile /g)];
+		assert.ok(tiles.length > 0, `${l}: 타일이 없음`);
+		assert.equal(tiles.filter((t) => t[1]).length, tiles.length % 2, `${l}: 한 줄을 쓰는 타일 수`);
+		if (tiles.length % 2) assert.ok(tiles.at(-1)[1], `${l}: 마지막 타일이 한 줄을 써야 함`);
+		const order = [...html.matchAll(/style="--i:(\d+)"/g)].map((m) => Number(m[1]));
+		assert.deepEqual(order, order.map((_, i) => i), `${l}: 나타나는 순서`);
+	}
+	for (const id of channels) assert.ok(shown.has(id), `${id}: 어느 언어 페이지에도 없음`);
+});
+
 test("채널 주소는 폴더 이름을 utm_source로 붙인다", () => {
 	for (const c of channels) assert.ok(read(`${c}/index.html`).includes(`"utm_source":"${c}"`), c);
 });
