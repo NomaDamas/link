@@ -85,6 +85,8 @@ body{margin:0}
   --sand:#A96A0E; --glow:#E9B44C;
   --sky:0; --dune:.05; --wash:.025; --grain:.16;
   --shadow:0 1px 2px rgba(16,18,26,.05), 0 10px 30px -16px rgba(16,18,26,.20);
+  --glass:rgba(255,255,255,.82); --glass-line:rgba(11,13,19,.14); --glass-mark:#5865F2;
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -12px rgba(16,18,26,.42), 0 2px 6px rgba(16,18,26,.12);
   --f-display:"Syne","Pretendard Variable",Pretendard,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --f-text:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,"Pretendard Variable",Pretendard,system-ui,sans-serif;
@@ -99,6 +101,8 @@ body{margin:0}
   --sand:#E9B44C; --glow:#E9B44C;
   --sky:1; --dune:.16; --wash:.05; --grain:.30;
   --shadow:0 1px 2px rgba(0,0,0,.5), 0 24px 50px -28px rgba(0,0,0,.9);
+  --glass:rgba(16,19,26,.82); --glass-line:rgba(235,238,246,.14); --glass-mark:#FFFFFF;
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -12px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.4);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -108,6 +112,8 @@ body{margin:0}
   --sand:#E9B44C; --glow:#E9B44C;
   --sky:1; --dune:.16; --wash:.05; --grain:.30;
   --shadow:0 1px 2px rgba(0,0,0,.5), 0 24px 50px -28px rgba(0,0,0,.9);
+  --glass:rgba(16,19,26,.82); --glass-line:rgba(235,238,246,.14); --glass-mark:#FFFFFF;
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -12px rgba(0,0,0,.8), 0 2px 6px rgba(0,0,0,.4);
 }
 
 body{background:var(--void);color:var(--text);font-family:var(--f-text);
@@ -285,23 +291,23 @@ a{color:inherit}
 .repo:active{background:var(--void)}
 
 /* ---------- AutoRAG community ---------- */
-/* 파란 불투명 유리 버튼. 뒤 내용을 흐리고 조금 어둡게 비춘다. 투명도(.74)와 어둡기(.82)는 흰 배경 위에서도
-   흰 로고의 대비가 3:1 이상으로 남게 맞춘 값이라, 한쪽을 바꾸면 대비를 다시 잰다 */
+/* 무채색 불투명 유리 버튼. 뒤 내용이 흐리게 비친다. 밝은 테마는 흰 유리에 Discord 파란 로고, 어두운 테마는
+   어두운 유리에 흰 로고이고, 색은 tokens.css의 --glass 값들이 정한다. 유리 투명도(.82)는 어떤 배경 위에서도
+   로고의 대비가 3:1 이상으로 남게 맞춘 값이라, 바꾸면 대비를 다시 잰다 */
 :root{--community-size:52px;--community-gap:16px;
   --community-bottom:calc(var(--community-gap) + env(safe-area-inset-bottom,0px))}
 .community-fab{position:fixed;z-index:3;right:calc(var(--community-gap) + env(safe-area-inset-right,0px));
   bottom:var(--community-bottom);width:var(--community-size);height:var(--community-size);
-  display:grid;place-items:center;border:1px solid rgba(255,255,255,.34);border-radius:50%;
-  background:rgba(88,101,242,.74);color:#fff;
-  -webkit-backdrop-filter:blur(12px) saturate(1.8) brightness(.82);backdrop-filter:blur(12px) saturate(1.8) brightness(.82);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -8px 14px -10px rgba(11,13,19,.34),
-    0 10px 22px -12px rgba(88,101,242,.7),0 2px 6px rgba(16,18,26,.14)}
+  display:grid;place-items:center;border:1px solid var(--glass-line);border-radius:50%;
+  background:var(--glass);color:var(--glass-mark);box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+  transition:border-color .16s}
 .community-fab svg{display:block;width:54%;height:auto;fill:currentColor;pointer-events:none}
-/* 흐림 효과를 못 쓰는 브라우저와 투명도를 줄여 달라는 설정에서는 단색으로 채운다 */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.community-fab{background:#5865F2}}
-@media (prefers-reduced-transparency:reduce){.community-fab{background:#5865F2;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* 흐림 효과를 못 쓰는 브라우저와 투명도를 줄여 달라는 설정에서는 불투명한 면으로 채운다 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.community-fab{background:var(--surface)}}
+@media (prefers-reduced-transparency:reduce){.community-fab{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .community-fab:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:50%}
-@media (hover:hover){.community-fab:hover{filter:brightness(.94)}}
+@media (hover:hover){.community-fab:hover{border-color:var(--glass-mark)}}
 @media (forced-colors:active){.community-fab{outline:1px solid LinkText}}
 @media (min-width:42rem){:root{--community-gap:24px;--community-size:56px}}
 /* 좁은 화면에서 마지막 링크와 키보드 포커스가 고정 버튼 뒤에 남지 않게 한다. */
