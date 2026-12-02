@@ -30,8 +30,8 @@ https://link.nomadamas.org
 ## 링크 고치기
 
 - `src/page.html`의 `<ul class="links">` 안에서 `<a>` 하나가 채널 하나입니다. 고친 뒤 다시 빌드합니다.
-- 목록은 두 칸 bento입니다. GitHub와 블로그처럼 한 줄을 다 쓰는 칸은 `<li class="wide">`, 반 칸 타일은 `<a class="lk tile">`입니다. 타일 수가 홀수면 마지막 타일에 `wide`를 붙여 빈칸을 남기지 않습니다.
-- YouTube와 Instagram은 언어별로 계정이 둘이라 한국어 계정을 왼쪽, 영어 계정을 오른쪽에 두고 이름 옆에 `<span class="lang">KO</span>`, `EN`을 붙입니다.
+- 목록은 두 칸 bento입니다. GitHub와 블로그처럼 한 줄을 다 쓰는 칸은 `<li class="wide">`, 반 칸 타일은 `<a class="lk tile">`이고, 계정 둘을 묶은 칸(`<div class="duo">`)도 반 칸입니다. 반 칸의 수가 홀수면 마지막 타일에 `wide`를 붙여 빈칸을 남기지 않습니다.
+- YouTube와 Instagram은 언어별로 계정이 둘이라 한 칸(`<div class="duo">`)에 묶습니다. 칸 아래쪽을 둘로 나눠 왼쪽 링크는 한국어 계정, 오른쪽 링크는 영어 계정으로 보냅니다. 링크 글자는 모든 언어 페이지에서 `한국어`, `English`로 같고, 화면에 보이지 않는 계정 이름은 링크의 `aria-label`에 적습니다. 두 링크의 `id`는 묶기 전과 같습니다(`instagram-korea`와 `instagram`, `youtube`와 `youtube-global`).
 - 순서를 바꾸면 `style="--i:N"`(나타나는 순서)도 위에서부터 다시 매기고, 푸터는 마지막 링크 다음 번호로 둡니다.
 - 같은 주소가 `<head>`의 JSON-LD `sameAs`에도 있으니 함께 고치면 됩니다.
 - `<a>`의 `id`는 GA에서 링크를 가르는 값이라, 기존 링크의 `id`는 바꾸지 않는 편이 좋습니다.
