@@ -71,6 +71,13 @@
       "autoragGitHubLabel": "View on GitHub",
       "dazziLabel": "Try AutoRAG in Dazzi",
       "discordLabel": "Join the AutoRAG Discord",
+      "conference": {
+        "when": "EVENT · Dec 14 (Mon) 13:00 KST",
+        "title": "AutoRAG Agent Open Source Conference 2026",
+        "where": "Textile Center 3F, Gangnam, Seoul · in Korean",
+        "cta": "Register",
+        "href": "https://luma.com/1j9tw0oj"
+      },
       "featured": ["CozyClay", "k-skill"],
       "starsLabel": "GitHub stars",
       "langNavLabel": "Language",
@@ -93,6 +100,13 @@
       "autoragGitHubLabel": "查看 GitHub 仓库",
       "dazziLabel": "在 Dazzi 中体验 AutoRAG",
       "discordLabel": "加入 AutoRAG Discord 社区",
+      "conference": {
+        "when": "EVENT · 12月14日（周一）13:00 KST",
+        "title": "AutoRAG Agent 开源大会 2026",
+        "where": "首尔江南 Textile Center 3层 · 韩语演讲",
+        "cta": "报名参加",
+        "href": "https://luma.com/1j9tw0oj"
+      },
       "featured": ["CozyClay", "k-skill"],
       "starsLabel": "GitHub 星标",
       "langNavLabel": "语言",
@@ -115,6 +129,13 @@
       "autoragGitHubLabel": "GitHub で見る",
       "dazziLabel": "Dazzi で AutoRAG を試す",
       "discordLabel": "AutoRAG の Discord に参加",
+      "conference": {
+        "when": "EVENT · 12月14日(月) 13:00 KST",
+        "title": "AutoRAG Agent オープンソースカンファレンス 2026",
+        "where": "ソウル江南 繊維センタービル3階 · 講演は韓国語",
+        "cta": "参加を申し込む",
+        "href": "https://luma.com/1j9tw0oj"
+      },
       "featured": ["CozyClay", "k-skill"],
       "starsLabel": "GitHub スター",
       "langNavLabel": "言語",

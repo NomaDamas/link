@@ -181,7 +181,9 @@ a{color:inherit}
 .event{margin-bottom:14px;padding:16px 18px 18px;border:1.5px solid var(--glow);border-radius:14px;
   background:var(--surface);box-shadow:var(--shadow)}
 .event-when{margin:0;font-family:var(--f-mono);font-size:.76rem;font-weight:700;letter-spacing:.02em;color:var(--sand)}
-.event h2{margin:6px 0 4px;font-size:1.12rem;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+/* 제목은 낱말 사이에서만 줄을 바꾸고, 한 낱말이 칸보다 길 때만 낱말 안에서 끊는다 */
+.event h2{margin:6px 0 4px;font-size:1.12rem;font-weight:800;line-height:1.35;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:anywhere}
 .event-where{margin:0 0 14px;color:var(--dim);font-size:.86rem;line-height:1.5}
 .event-action{display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:48px;padding:10px 14px;border-radius:10px;background:var(--text);color:var(--surface);
